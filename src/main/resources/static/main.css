@@ -1,0 +1,186 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+.section-header {
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/* Modern card style */
+.card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+.form-control:focus {
+    border-color: #5f99f7;
+    box-shadow: none;
+}
+
+.btn-rounded {
+    border-radius: 30px;
+    padding: 10px 20px;
+    border: none;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: #5f99f7;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #4f88e2;
+}
+
+.btn-light {
+    background-color: #f1f1f1;
+    color: #333;
+}
+
+.btn-light:hover {
+    background-color: #e5e5e5;
+}
+
+/* Logged user section */
+.logged-user {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-weight: 500;
+}
+
+/* Back Button */
+.back-btn {
+    background-color: #ffffff;
+    color: #5f99f7;
+    padding: 8px 16px;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.back-btn:hover {
+    background-color: #f4f6f9;
+    cursor: pointer;
+}
+
+.list-group-item {
+    background-color: transparent;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.list-group-item button {
+    border: none;
+    background: transparent;
+    color: #5f99f7;
+    font-weight: 600;
+}
+
+/* Centered content */
+.container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 60px;
+}
+
+.selected {
+    background-color: #d1e7ff;
+    border-color: #5f99f7;
+}
+
+/* Style for checkmark */
+.checkmark {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-color: #5f99f7;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 20px;
+    color: white;
+    font-weight: bold;
+    margin-left: 10px;
+    visibility: hidden;
+}
+
+.selected .checkmark {
+    visibility: visible;
+}
+.toast {
+    border-radius: 10px;
+    border: 1px solid #e3e6ea;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.toast-header {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.toast-body {
+    font-size: 0.9rem;
+}
+
+/* Status variants */
+.toast-success .toast-header {
+    background-color: #e9f4ef;
+    color: #0f5132;
+}
+
+.toast-danger .toast-header {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.toast-warning .toast-header {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.toast-info .toast-header {
+    background-color: #e7f1ff;
+    color: #084298;
+}
+/* Clean loading overlay */
+#loadingOverlay {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 9999;
+}
+
+#loadingOverlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader-text {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    color: #6c757d;
+    letter-spacing: 0.5px;
+}

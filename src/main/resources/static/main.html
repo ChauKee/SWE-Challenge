@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Choice Maker</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link href="./main.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+            rel="stylesheet"
+    >
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS (Optional, for dropdowns, modals, etc.) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div id="state" style="display: none"></div>
+
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer"></div>
+    <!-- Logged User Section (Top-left) -->
+
+    <!-- Title Section -->
+    <div class="text-center mb-4">
+        <h1 class="display-4 text-primary">🍽 Restaurant Choice Maker</h1>
+    </div>
+
+    <div class="text-center mb-4" id="current-session-section" style="display: none">
+        <h5 class="text-muted">Current Session: <span id="current-session-name"></span></h5>
+    </div>
+
+    <!-- Back Button -->
+    <div class="mb-3" id="back-button" style="display: none">
+        <span class="back-btn mb-3">← Back</span>
+    </div>
+
+    <div class="logged-user" id="logged-user-section" style="display: none">
+        Logged in as: <strong id="logged-username"></strong>
+    </div>
+
+    <!-- 1. Login Section -->
+    <div class="card" id="login-section" style="display: none">
+        <div class="section-header">Login</div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <input type="text" class="form-control" id="username" placeholder="Username" maxlength="50" minlength="4">
+            </div>
+            <div class="col-md-6">
+                <input type="password" class="form-control" id="password" placeholder="Password" maxlength="30" minlength="6">
+            </div>
+            <div class="col-12">
+                <button class="btn btn-primary btn-rounded w-100" id="login-button">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Create Session Section -->
+    <div class="card" id="create-session-section" style="display: none">
+        <div class="section-header">Create Session</div>
+        <div class="row g-3">
+            <div class="col-md-8">
+                <input type="text" class="form-control" id="new-session-name" placeholder="Lunch 2026-02-14" maxlength="50">
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary btn-rounded w-100" id="create-session-button">Create Session</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Session List Section -->
+    <div class="card" id="list-session-section" style="display: none">
+        <div class="section-header">Session List</div>
+        <ul class="list-group" id="available-sessions"></ul>
+    </div>
+
+    <!-- 8. Get Restaurant Section -->
+    <div class="card text-center" id="get-restaurant-section" style="display: none">
+        <div class="section-header">Pick a Random Restaurant</div>
+        <button class="btn btn-primary btn-rounded px-5" id="get-restaurant-button">Get Random</button>
+    </div>
+
+    <!-- 6. Submit Restaurant Section -->
+    <div class="card" id="submit-restaurant-section" style="display: none">
+        <div class="section-header">Submit Restaurant</div>
+        <div class="row g-3">
+            <div class="col-md-8">
+                <input type="text" class="form-control" id="submit-restaurant-name" maxlength="50" placeholder="Restaurant Name" minlength="5">
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary btn-rounded w-100" id="submit-restaurant-button">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" id="restaurant-chosen-section" style="display: none">
+        <div class="section-header">Final Restaurant Pick</div>
+        <div class="row g-3">
+            <input type="text" class="form-control" id="restaurant-chosen-name" disabled maxlength="50">
+        </div>
+    </div>
+
+    <!-- 7. Restaurant Submitted Section -->
+    <div class="card" id="restaurant-submitted-section" style="display: none">
+        <div class="section-header">Submitted Restaurants</div>
+        <div class="row g-3">
+            <input type="text" class="form-control" id="submitted-restaurant-name" disabled maxlength="50">
+        </div>
+    </div>
+
+    <!-- 4. Invited User Section -->
+    <div class="card" id="invited-user-list-section" style="display: none">
+        <div class="section-header">Invited Users</div>
+        <ul class="list-group" id="invited-user-list">
+        </ul>
+    </div>
+
+    <!-- 5. Invite Guest Section -->
+    <div class="card" id="invite-guest-section" style="display: none">
+        <div class="section-header">Invite Guest</div>
+        <div class="row g-3">
+            <div class="col-md-8">
+                <input type="text" class="form-control" id="invite-guest-name" placeholder="Jonathan from Facility Department" maxlength="50" minlength="4">
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary btn-rounded w-100" id="invite-guest-button">Invite Guest</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Session List Section -->
+    <div class="card" id="invite-user-section" style="display: none">
+        <div class="section-header">Available Users</div>
+        <div class="row g-3">
+            <div class="col-md-8"></div>
+            <div class="col-md-4">
+                <button class="btn btn-primary btn-rounded w-100" id="invite-user-button">Invite User</button>
+            </div>
+        </div>
+        <ul class="list-group mt-3" id="available-users"></ul>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay">
+        <div class="spinner-border text-dark" style="width: 2.5rem; height: 2.5rem;" role="status"></div>
+        <div class="loader-text"></div>
+    </div>
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<script>
+  $(document).ready(function() {
+
+    let params = getURLParameters();
+    if (params.token) {
+      login({
+        Authorization: `Bearer ${params.token}`
+      }, ()=>{
+        const stateObj = { page: "guest login" };
+        const newTitle = "Restaurant Choice Maker";
+        const newUrl = "/main.html"; // Must be on the same origin
+        window.history.replaceState(stateObj, newTitle, newUrl);
+      })
+    } else {
+      const {jwt, expiredTime} = getSessionTokenInfo()
+      if (jwt) {
+        login({
+          Authorization: `Bearer ${jwt}`
+        })
+      } else {
+        showLoginPage()
+      }
+    }
+    showLoginPage()
+    function showLoginPage() {
+      $('#login-section').show()
+
+      $('#current-session-section').hide()
+      $('#invite-user-section').hide()
+      $('#invite-guest-section').hide()
+      $('#invited-user-list-section').hide()
+      $('#restaurant-submitted-section').hide()
+      $('#restaurant-chosen-section').hide()
+      $('#submit-restaurant-section').hide()
+      $('#get-restaurant-section').hide()
+      $('#logged-user-section').hide()
+      $('#back-button').hide()
+      $('#create-session-section').hide()
+      $('#list-session-section').hide()
+    }
+
+    function showSessionListPage() {
+      const successCallback = () => {
+        $('#login-section').hide()
+
+        $('#current-session-section').hide()
+        $('#invite-user-section').hide()
+        $('#invite-guest-section').hide()
+        $('#invited-user-list-section').hide()
+        $('#restaurant-submitted-section').hide()
+        $('#submit-restaurant-section').hide()
+        $('#get-restaurant-section').hide()
+        $('#restaurant-chosen-section').hide()
+        $('#new-session-name').val('')
+
+        const $backButton = $('#back-button').hide()
+        $backButton.hide()
+        $backButton.off('click')
+
+        $('#list-session-section').show()
+        const { canCreateSession } = getLoggedUser()
+        if (canCreateSession) {
+          $('#create-session-section').show()
+        } else {
+          $('#create-session-section').hide()
+        }
+      }
+
+      fetchSessions(successCallback)
+    }
+
+    function showSpecificSessionPage() {
+      const successCallback = () => {
+        $('#login-section').hide()
+        $('#create-session-section').hide()
+        $('#list-session-section').hide()
+
+        const {isGuest} = getLoggedUser()
+        const $backButton = $('#back-button')
+        if (!isGuest) {
+          $backButton.show()
+          $backButton.on('click', throttle(function () {
+            showSessionListPage()
+          }, 2000))
+        }
+
+        $('#invited-user-list-section').show()
+        const { id } = getLoggedUser()
+        const {restaurantSubmitted, restaurantChosen, firstSubmissionUser, name, canInviteUser} = getCurrentSelectedSession()
+        if (canInviteUser) {
+          $('#invite-guest-section').show()
+          // $('#invite-guest-name').val('')
+          $('#invite-user-section').show()
+          $('#invited-user-list-section').show()
+        } else {
+          $('#invite-guest-section').hide()
+          $('#invite-user-section').hide()
+        }
+        $('#invite-guest-name').val('')
+        $('#submit-restaurant-name').val('')
+
+        $('#current-session-section').show()
+        $('#current-session-name').text(name)
+        if (restaurantSubmitted) {
+          $('#restaurant-submitted-section').show()
+          $('#submitted-restaurant-name').val(getRestaurantSubmittedDisplayName(restaurantSubmitted))
+          $('#submit-restaurant-section').hide()
+        } else {
+          $('#restaurant-submitted-section').hide()
+          $('#submitted-restaurant-name').val('')
+          $('#submit-restaurant-section').show()
+        }
+
+        if (restaurantChosen) {
+          $('#invite-guest-section').hide()
+          $('#invite-user-section').hide()
+
+          $('#get-restaurant-section').hide()
+
+          $('#restaurant-chosen-section').show()
+          $('#restaurant-chosen-name').val(getRestaurantChosenDisplayName(restaurantChosen))
+          $('#submit-restaurant-section').hide()
+          $('#restaurant-submitted-section').show()
+          $('#submitted-restaurant-name').val(getRestaurantSubmittedDisplayName(restaurantSubmitted))
+        } else {
+          $('#users-container').show()
+
+          $('#restaurant-chosen-name').val('')
+          $('#restaurant-chosen-section').hide()
+
+          if (firstSubmissionUser === id) {
+            $('#get-restaurant-section').show()
+          } else {
+            $('#get-restaurant-section').hide()
+          }
+        }
+      }
+
+      fetchUsers(successCallback)
+    }
+
+    function fetchSessions(successCallback = ()=>{}, failureCallback = ()=>{}) {
+      $.ajax({
+        url: '/session',               // 🔁 change to your backend URL
+        type: 'GET',
+        dataType: 'json',
+        headers: getHeaders(),
+        success: function (response) {
+          // console.log(response)
+          const {data} = response
+          if (data) {
+            $('#available-sessions').empty();
+            data.forEach(function (session) {
+              let $button = $(`<button onclick="" class="btn btn-link selectSession">${session.name}</button>`)
+              $button.data('session', session)
+              let listItem = $('<i class="list-group-item"></i>')
+              listItem.append($button)
+
+              $('#available-sessions').append(listItem);
+            });
+
+            successCallback()
+
+            $('.selectSession').on('click', throttle((e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              const session = $(e.currentTarget).data('session');
+              $('#state').data('session', session)
+
+              const {name} = session;
+              $('#current-session-name').text(name)
+
+              fetchSession()
+              // showSpecificSessionPage()
+            }, 2000))
+          }
+        },
+        error: function () {
+          showToast(
+              'Error',
+              'Failed to fetch session info',
+              'error'
+          );
+        },
+        complete: function () {
+        }
+      });
+    }
+
+    $('#create-session-button').on('click', throttle(function(e){
+      e.preventDefault()
+      e.stopPropagation()
+      createSession()
+    }, 2000))
+
+    function createSession() {
+      let newSessionName = $('#new-session-name').val()?.trim()
+      if (!newSessionName) {
+        showToast('Error', 'Session name is required', 'error')
+        return
+      }
+      $.ajax({
+        url: '/session',               // 🔁 change to your backend URL
+        type: 'POST',
+        dataType: 'json',
+        headers: getHeaders(),
+        data: JSON.stringify({
+          name: newSessionName,
+        }),
+        success: function (response) {
+          const {data} = response
+          if (data) {
+            showSessionListPage()
+            showToast(
+                'Success',
+                'Session created successfully.',
+                'success'
+            )
+          }
+        },
+        error: function () {
+          showToast(
+              'Error',
+              'Failed to create new session',
+              'error'
+          );
+        },
+        complete: function (response) {
+        }
+      });
+    }
+
+    function fetchUsers(successCallback=()=>{}, failureCallback=()=>{}) {
+      const {invitedUsers, restaurantChosen, canInviteUser} = getCurrentSelectedSession()
+      const $invitedUserList =  $('#invited-user-list').empty()
+      $invitedUserList.empty()
+      invitedUsers.forEach(function (invitedUser) {
+        const { name, invitationToken, invitedOn } = invitedUser
+        let copyButton = ''
+        if (invitationToken) {
+          const invitationLink = `${window.location.href}?token=${invitationToken}`
+          copyButton = $(`<button class="btn btn-light btn-sm">Copy invitation link</button>`)
+          copyButton.on('click', function(){
+            navigator.clipboard.writeText(invitationLink);
+            showToast(
+                'Success',
+                'Invitation link copied to clipboard',
+                'success'
+            );
+          })
+        }
+        const $li = $(`<li class="list-group-item d-flex justify-content-between align-items-center"></li>`)
+        $li.append(invitedOn ? `${name} invited on ${invitedOn}` : name)
+        $li.append(copyButton)
+        $invitedUserList.append($li);
+      });
+      if (!canInviteUser || restaurantChosen?.name) {
+        successCallback()
+        return;
+      }
+      $.ajax({
+        url: '/user/getRegisteredUsers',               // 🔁 change to your backend URL
+        type: 'GET',
+        dataType: 'json',
+        headers: getHeaders(),
+        data: {},
+        success: function (response) {
+          const {data} = response
+          if (data) {
+            successCallback()
+
+            $('#available-users').empty();
+            data.forEach(function (user) {
+              if (invitedUsers && invitedUsers?.findIndex(invitedUser => invitedUser.id === user.id) > -1) {
+                return
+              }
+              const $i = $(`<i class="bi bi-check-circle-fill text-success d-none"></i>`)
+              const $li = $(`<li class="list-group-item d-flex justify-content-between align-items-center">
+                <button onclick="" class="btn btn-link selectSession" data-name="${user.name}" data-id="${user.id}">${user.name}</button>
+              </li>`)
+              $li.on('click', function (e) {
+                e.preventDefault()
+                e.stopPropagation()
+                $li.toggleClass('list-group-item-success')
+                $i.toggleClass('d-none')
+              })
+              $li.append($i)
+              $('#available-users').append($li)
+            });
+          }
+        },
+        error: function () {
+          showToast(
+              'Error',
+              'Failed to fetch user list.',
+              'error'
+          );
+        },
+        complete: function () {
+        }
+      });
+    }
+
+    function fetchSession(successCallback=()=>{}, failureCallback=()=>{}) {
+      const {id} = getCurrentSelectedSession()
+      $.ajax({
+        url: `/session/${id}`,               // 🔁 change to your backend URL
+        type: 'GET',
+        headers: getHeaders(),
+        dataType: 'json',
+        success: function (response) {
+          hideLoading()
+          const {data} = response
+          if (data) {
+            $('#state').data('session', data)
+            successCallback()
+            showSpecificSessionPage()
+          }
+        },
+        error: function () {
+          failureCallback()
+          hideLoading()
+          showToast(
+              'Error',
+              'Failed to fetch session info.',
+              'error'
+          );
+        },
+        complete: function () {
+        }
+      })
+    }
+
+    $('#invite-guest-button').on('click', throttle(function(e){
+      e.preventDefault()
+      e.stopPropagation()
+      inviteGuest()
+    }, 2000))
+
+    $('#invite-user-button').on('click', throttle(function(e){
+      e.preventDefault()
+      e.stopPropagation()
+      inviteUsers()
+    }, 2000))
+
+    function inviteUsers(successCallback=()=>{}, failureCallback=()=>{}) {
+      const selectedUserIds = []
+      $('#available-users > li').each(function() {
+        let _this = $(this)
+        if (_this.find('i').hasClass('d-none')) {
+          return;
+        }
+        _this.find('button').each(function() {
+          let userId = $(this).attr('data-id')
+          selectedUserIds.push(userId)
+        })
+      })
+      // console.log('selectedUserIds ' + selectedUserIds)
+      if (selectedUserIds.length === 0) {
+        showToast('Error', 'Please select at least one user', 'error')
+        return
+      }
+      $.ajax({
+        url: '/session/inviteUsers',               // 🔁 change to your backend URL
+        type: 'POST',
+        headers: getHeaders(),
+        dataType: 'json',
+        data: JSON.stringify({
+          sessionId: getCurrentSelectedSession()?.id,
+          userIds: selectedUserIds
+        }),
+        success: function (response) {
+          const { data } = response
+          if (data) {
+            fetchSession()
+            successCallback()
+            showToast(
+                'Success',
+                'Invited users successfully.',
+                'success'
+            )
+          }
+        },
+        error: function () {
+          failureCallback()
+          showToast(
+              'Error',
+              'Failed to invite users.',
+              'error'
+          );
+        },
+        complete: function () {
+        }
+      });
+    }
+
+    function inviteGuest() {
+      let newGuestName = $('#invite-guest-name').val()?.trim()
+      if (!newGuestName) {
+        showToast('Error', 'Guest name is required', 'error')
+        return
+      }
+      const {id} = getCurrentSelectedSession()
+      $.ajax({
+        url: '/session/inviteGuest',               // 🔁 change to your backend URL
+        type: 'POST',
+        dataType: 'json',
+        headers: getHeaders(),
+        data: JSON.stringify({
+          sessionId : id,
+          guestName: newGuestName
+        }),
+        success: function (response) {
+          const {data} = response
+          if (data) {
+            fetchSession()
+            $('#invite-guest-name').val('')
+            showSpecificSessionPage()
+            showToast(
+                'Success',
+                'Invited guest successfully.',
+                'success'
+            );
+          }
+        },
+        error: function (response) {
+          showToast(
+              'Error',
+              'Failed to invite new guest',
+              'error'
+          );
+        },
+        complete: function (response) {
+
+        }
+      });
+    }
+
+    function submitRestaurant(successCallback=()=>{}, failureCallback=()=>{}) {
+      const restaurantName = $('#submit-restaurant-name').val()?.trim()
+      const { id } = getCurrentSelectedSession()
+      if (!restaurantName) {
+        showToast('Error', 'Restaurant name is required', 'error')
+        return
+      }
+      $.ajax({
+        url: '/restaurant',               // 🔁 change to your backend URL
+        type: 'POST',
+        dataType: 'json',
+        headers: getHeaders(),
+        data: JSON.stringify({
+          name: restaurantName,
+          sessionId: id
+        }),
+        success: function (response) {
+          const { data } = response
+          if (data) {
+            fetchSession()
+            successCallback()
+            $('#submit-restaurant-name').val('')
+            showToast(
+                'Success',
+                'Submitted restaurant successfully.',
+                'success'
+            );
+          }
+        },
+        error: function () {
+          failureCallback()
+          showToast(
+              'Error',
+              'Failed to submit restaurant.',
+              'error'
+          );
+        },
+        complete: function () {
+        }
+      });
+    }
+
+    $('#get-restaurant-button').on('click', throttle(function (e) {
+      e.preventDefault()
+      e.stopPropagation()
+      pickRandomRestaurant()
+    }, 2000))
+
+    function pickRandomRestaurant(successCallback=()=>{}, failureCallback=()=>{}) {
+      const { id } = getCurrentSelectedSession()
+      $.ajax({
+        url: '/session/getRestaurant',               // 🔁 change to your backend URL
+        type: 'POST',
+        dataType: 'json',
+        headers: getHeaders(),
+        data: JSON.stringify({
+          sessionId: id,
+        }),
+        success: function (response) {
+          const {data} = response
+          if (data) {
+            fetchSession()
+            successCallback()
+            showToast(
+                'Success',
+                'Picked random restaurant successfully',
+                'success'
+            );
+          }
+        },
+        error: function () {
+          showToast(
+              'Error',
+              'Failed to pick random restaurant',
+              'error'
+          );
+        },
+        complete: function () {
+
+        }
+      })
+    }
+
+    $('#submit-restaurant-button').on('click', throttle(function(e) {
+      e.preventDefault()
+      e.stopPropagation()
+      submitRestaurant()
+    }, 2000))
+
+    $('#login-button').on('click', throttle(loginButtonClickHandler, 2000))
+
+    function loginButtonClickHandler(e) {
+      e.preventDefault()
+      e.stopPropagation()
+      let username = $('#username').val()?.trim();
+      let password = $('#password').val()?.trim();
+      if (!username || !password) {
+        showToast('Error', 'Username and password are mandatory', 'error');
+        return;
+      }
+      login({
+        'Authorization': 'Basic ' + btoa(username + ':' + password)
+      }, () => {
+        showToast(
+            'Success',
+            'Login successfully.',
+            'success'
+        )
+      }, () => {
+        showToast(
+            'Error',
+            'Invalid username or password.',
+            'error'
+        );
+      })
+    }
+
+    function login(headers, successCallback=()=>{}, failureCallback=()=>{}) {
+      $.ajax({
+        url: '/login',               // 🔁 change to your backend URL
+        type: 'POST',
+        dataType: 'json',
+        headers: headers,
+        success: function (response, status, xhr) {
+          const {data, errorMessage} = response
+          if (data) {
+            var jwt = xhr.getResponseHeader('Authorization')?.substring(7);
+
+            if (jwt) {
+              sessionStorage.setItem("tokenInfo", JSON.stringify({
+                jwt,
+                expiredTime: new Date() + 5 * 60 * 1000
+              }))
+            }
+            let {name, sessionId} = data
+            $('#state').data('loggedUser', data)
+            if (sessionId) {
+              $('#state').data('session', {id : sessionId})
+              fetchSession()
+            } else {
+              showSessionListPage()
+            }
+
+            $('#logged-user-section').show()
+            $('#logged-username').text(name)
+
+            successCallback()
+          }
+          if (errorMessage) {
+            showToast(
+                'Error',
+                errorMessage,
+                'error'
+            );
+          }
+        },
+        error: function ( jqXHR, textStatus, errorThrown) {
+          failureCallback()
+        },
+        complete: function () {
+          // $('#loginBtn').prop('disabled', false).text('Login');
+        }
+      });
+    }
+
+    function getRestaurantSubmittedDisplayName(restaurantSubmitted) {
+      if (!restaurantSubmitted) return "(It's too late for you to submit a restaurant, a restaurant has been picked!!!)"
+      const {name, createdDate} = restaurantSubmitted
+      return `${name} suggested on ${createdDate}`
+    }
+
+    function getRestaurantChosenDisplayName(restaurantChosen) {
+      const {name, createdBy, createdDate} = restaurantChosen
+      return `${name} suggested by ${createdBy} on ${createdDate}`
+    }
+
+
+    function getLoggedUser() {
+      return $('#state').data('loggedUser')
+    }
+
+    function getCurrentSelectedSession() {
+      return $('#state').data('session')
+    }
+
+    function getHeaders() {
+      const {jwt, expiredTime} = getSessionTokenInfo();
+      return {
+        'Authorization': 'Bearer ' + jwt,
+        'Content-Type': 'application/json'
+      }
+    }
+
+    function getSessionTokenInfo() {
+      return JSON.parse(sessionStorage.getItem("tokenInfo")) || {}
+    }
+
+    function saveSessionTokenInfo(jwt) {
+      sessionStorage.setItem("tokenInfo", JSON.stringify({
+        jwt,
+        expiredTime: new Date() + 5 * 60 * 1000
+      }))
+    }
+
+    function getURLParameters() {
+      const params = new URLSearchParams(window.location.search);
+      const paramsObj = {};
+
+      // Loop through all the parameters and store them in an object
+      params.forEach((value, key) => {
+        paramsObj[key] = value;
+      });
+
+      return paramsObj;
+    }
+
+    $(document).on('ajaxSuccess', function (event, jqXHR, ajaxOptions, data) {
+      const { url } = ajaxOptions
+      if (url === '/login') return
+
+      const {error, errorMessage} = data
+      if (error === 'TOKEN_EXPIRED' || error === 'INVALID_TOKEN') showLoginPage()
+      if (errorMessage) {
+        showToast(
+            'Error',
+            errorMessage,
+            'error'
+        );
+      }
+    })
+
+    $(document).on('ajaxSend', function( event, xhr, settings ) {
+      showLoading()
+      setTimeout(hideLoading, 8000)
+    })
+
+    $(document).on('ajaxComplete', function( event, xhr, settings ) {
+      hideLoading()
+    })
+
+    function throttle(func, delay) {
+      let timeout = null; // Use a closure to store the timeout ID
+
+      return (...args) => {
+        // If a timeout already exists, the function has been called recently
+        if (timeout) {
+          return; // Ignore subsequent calls during the delay period
+        }
+
+        // Execute the function immediately (leading edge)
+        func(...args);
+
+        // Start a new cooldown timer
+        timeout = setTimeout(() => {
+          timeout = null; // Reset the timeout flag after the delay
+        }, delay);
+      };
+    }
+
+    function showLoading(loaderText = 'Loading') {
+      $('.loader-text').text(loaderText)
+      $('#loadingOverlay').addClass('show')
+    }
+
+    function hideLoading() {
+      $('#loadingOverlay').removeClass('show')
+      $('.loader-text').text('')
+    }
+
+    function showToast(title, message, type = 'info', delay = 3000) {
+      const toastId = `toast-${Date.now()}`;
+
+      const toastHtml = `
+    <div id="${toastId}" class="toast toast-${type}" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="${delay}">
+      <div class="toast-header">
+        <strong class="me-auto">${title}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+      </div>
+      <div class="toast-body">
+        ${message}
+      </div>
+    </div>
+  `;
+
+      $('#toastContainer').append(toastHtml);
+
+      const toast = new bootstrap.Toast($('#' + toastId)[0]);
+      toast.show();
+
+      $('#' + toastId).on('hidden.bs.toast', function () {
+        $(this).remove();
+      });
+    }
+
+    document.querySelectorAll('.list-group-item').forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('selected');
+      });
+    });
+
+  })
+</script>
+</body>
+</html>
